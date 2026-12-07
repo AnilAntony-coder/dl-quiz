@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning Quiz | 24CSC604 | Sahrdaya CET</title>
+<style>
+  :root{
+    --navy:#0B2A6B; --red:#E31B23; --blue:#1F5FBF; --panel:#F3F7FC; --line:#B9CDEA;
+    --ok:#1E7B4F; --okbg:#E7F5EE; --bad:#C0262D; --badbg:#FDECEC; --text:#1E1E1E; --grey:#5A6270;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Calibri,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:#fff}
+  header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:3px solid var(--navy)}
+  .badge{width:48px;height:48px;border-radius:50%;background:var(--navy);border:3px solid #F2A541;color:#fff;
+         display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+  header .t1{font-weight:700;color:var(--navy);font-size:17px}
+  header .t2{font-size:13px;color:var(--grey)}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  h1{text-align:center;color:var(--navy);font-size:30px;margin:10px 0 4px}
+  h1 span{color:var(--red)}
+  .sub{text-align:center;color:var(--grey);margin:0 0 22px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0 16px;position:relative}
+  .tag{position:absolute;top:-13px;left:16px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;
+       padding:4px 14px;border-radius:7px}
+  .tag.red{background:var(--red)}
+  label{font-weight:600;display:block;margin:8px 0 4px}
+  input[type=text]{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{border:2px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;background:#fff;transition:.15s}
+  .card:hover{border-color:var(--blue)}
+  .card.sel{border-color:var(--red);background:#FFF6F6}
+  .card h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+  .card p{margin:0;color:var(--grey);font-size:14px}
+  button{font-family:inherit;font-size:16px;font-weight:700;border:none;border-radius:8px;padding:11px 20px;cursor:pointer}
+  .primary{background:var(--navy);color:#fff}
+  .primary:disabled{background:#9AA6BD;cursor:not-allowed}
+  .secondary{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+  .danger{background:var(--red);color:#fff}
+  .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .progress{height:10px;background:#E3EDFA;border-radius:6px;overflow:hidden;margin:6px 0 4px}
+  .bar{height:100%;background:linear-gradient(90deg,var(--navy),var(--blue));width:0}
+  .qnum{color:var(--red);font-weight:700}
+  .qtext{font-size:19px;font-weight:600;margin:8px 0 14px;line-height:1.4}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);background:#fff;border-radius:10px;
+       padding:11px 14px;margin:9px 0;cursor:pointer;font-size:16px;line-height:1.35}
+  .opt:hover{border-color:var(--blue)}
+  .opt.sel{border-color:var(--navy);background:#E9F0FB}
+  .opt .k{font-weight:700;color:var(--navy);min-width:22px}
+  .dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:13px;
+       font-weight:700;color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .dot.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .dot.cur{outline:3px solid var(--red);outline-offset:1px}
+  .timer{font-weight:700;color:var(--navy)}
+  .score{text-align:center}
+  .score .big{font-size:56px;font-weight:800;color:var(--navy)}
+  .score .big span{color:var(--red)}
+  .grade{display:inline-block;margin-top:6px;padding:6px 16px;border-radius:20px;font-weight:700;color:#fff}
+  .rev{border-left:5px solid var(--line);background:#fff;border-radius:8px;padding:12px 14px;margin:12px 0}
+  .rev.ok{border-left-color:var(--ok);background:var(--okbg)}
+  .rev.bad{border-left-color:var(--bad);background:var(--badbg)}
+  .rev .q{font-weight:700;margin-bottom:6px}
+  .rev .a{font-size:15px;margin:2px 0}
+  .rev .e{font-size:15px;margin-top:6px;color:#333}
+  .hidden{display:none}
+  .note{font-size:13px;color:var(--grey)}
+  .take{display:flex;gap:14px;align-items:center;background:#EEF4FB;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:18px}
+  .take b{background:var(--navy);color:#fff;border-radius:6px;padding:6px 10px;white-space:nowrap}
+  footer{text-align:center;font-size:12px;color:#7A8494;padding:16px}
+  @media (max-width:640px){.cards{grid-template-columns:1fr} h1{font-size:24px} .qtext{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">SCET</div>
+  <div>
+    <div class="t1">Sahrdaya College of Engineering &amp; Technology (Autonomous)</div>
+    <div class="t2">Dept. of CSE &nbsp;|&nbsp; 24CSC604 Deep Learning &nbsp;|&nbsp; Dr. Anil Antony</div>
+  </div>
+</header>
+
+<main>
+  <!-- START SCREEN -->
+  <section id="start">
+    <h1>Deep Learning <span>Quiz</span></h1>
+    <p class="sub">Answer every question, then press Submit to see your score and the correct answers.</p>
+
+    <div class="panel">
+      <div class="tag">Your Details</div>
+      <label for="name">Name</label>
+      <input id="name" type="text" placeholder="e.g. Anu Joseph" autocomplete="name">
+      <label for="roll">Register / Roll No.</label>
+      <input id="roll" type="text" placeholder="e.g. SCT24CS012">
+    </div>
+
+    <div class="panel">
+      <div class="tag red">Choose a Quiz</div>
+      <div class="cards" id="cards"></div>
+    </div>
+
+    <div class="panel">
+      <div class="tag">Rules</div>
+      <ul style="margin:6px 0 0;padding-left:20px;line-height:1.6">
+        <li>Each question has <b>one</b> correct answer. Each correct answer = 1 mark. No negative marks.</li>
+        <li>Questions and options come in a <b>random order</b> for every student.</li>
+        <li>Time limit: <b><span id="limitTxt">15</span> minutes</b>. The quiz submits by itself when time is up.</li>
+        <li>After submitting, take a screenshot or download your result to show your teacher.</li>
+      </ul>
+    </div>
+    <div class="row"><span class="note" id="startMsg"></span><button class="primary" id="startBtn">Start Quiz &rarr;</button></div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="quiz" class="hidden">
+    <div class="row">
+      <div><b id="quizTitle" style="color:var(--navy)"></b></div>
+      <div class="timer">&#9201; <span id="timer">15:00</span></div>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="note" id="answered"></div>
+
+    <div class="panel">
+      <div class="tag" id="qtag">Question 1</div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+
+    <div class="row">
+      <button class="secondary" id="prevBtn">&larr; Previous</button>
+      <button class="primary" id="nextBtn">Next &rarr;</button>
+      <button class="danger hidden" id="submitBtn">Submit Quiz</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="result" class="hidden">
+    <h1>Your <span>Result</span></h1>
+    <div class="panel score">
+      <div class="tag">Score</div>
+      <div id="who" style="font-weight:700;font-size:18px;margin-top:4px"></div>
+      <div class="note" id="when"></div>
+      <div class="big" id="bigScore"></div>
+      <div id="pct" style="font-size:18px"></div>
+      <div class="grade" id="grade"></div>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button class="primary" id="dlBtn">Download Result</button>
+      <button class="secondary" id="againBtn">Try Again</button>
+      <button class="secondary" id="homeBtn">Choose Another Quiz</button>
+    </div>
+    <div class="note" id="sendMsg" style="text-align:center;margin-top:8px"></div>
+    <div class="panel">
+      <div class="tag red">Answer Review</div>
+      <div id="review"></div>
+    </div>
+    <div class="take"><b>Key Takeaway</b><span id="takeTxt"></span></div>
+  </section>
+</main>
+<footer>Figures and examples follow Andrew Ng, Deep Learning Specialization (DeepLearning.AI / Coursera). Quiz prepared for 24CSC604, Dept. of CSE, Sahrdaya CET.</footer>
+
+<script>
+/* ======================= SETTINGS (teacher can edit) ======================= */
+const TIME_LIMIT_MIN = 15;   // minutes per quiz
+const SHEET_URL = "";        // optional: Google Apps Script web-app URL to collect scores (see README)
+
+/* ======================= QUESTION BANK ======================= */
+// a = index of the correct option (0 = first). e = short explanation shown after submit.
+const QUIZZES = {
+  "1": {
+    title: "Quiz 1: Introduction to Deep Learning",
+    desc: "Neuron, ReLU, hidden units, supervised learning, NN types, data types, why DL is taking off.",
+    take: "Deep learning learns x → y with many-layer networks; scale (data + computation + better algorithms like ReLU) drives its progress.",
+    qs: [
+      {q:"In “deep learning”, what does the word “deep” mean?",
+       o:["The network has many layers","The network uses very large numbers","The data is stored deep inside the computer","The network learns very slowly"], a:0,
+       e:"“Deep” only means many layers of neurons, one after another."},
+      {q:"What is ReLU(z)?",
+       o:["max(0, z)","1 / (1 + e⁻ᶻ)","z²","−z"], a:0,
+       e:"ReLU keeps positive values and changes negative values to 0: max(0, z)."},
+      {q:"What is ReLU(−3)?",
+       o:["0","−3","3","1"], a:0,
+       e:"max(0, −3) = 0. Negative inputs become 0."},
+      {q:"In the housing-price example, why is the straight line bent at zero (ReLU)?",
+       o:["A straight line can give a negative price, which is impossible","To make the line steeper","To add more houses to the data","Because the data has no prices"], a:0,
+       e:"For small houses the straight line goes below zero; ReLU keeps the price at 0 or above."},
+      {q:"A neuron uses z = w·x + b with w = 0.05, b = −20 and x = 1000 sq.ft. What is z?",
+       o:["30","50","−20","1020"], a:0,
+       e:"z = 0.05 × 1000 − 20 = 50 − 20 = 30."},
+      {q:"A network has 4 inputs, 3 hidden units and 1 output (densely connected). How many parameters (weights + biases) does it have?",
+       o:["19","15","12","7"], a:0,
+       e:"Input→hidden: 4×3 = 12 weights + 3 biases = 15. Hidden→output: 3 weights + 1 bias = 4. Total = 19."},
+      {q:"Why are the middle neurons called “hidden units”?",
+       o:["The network decides what they compute by itself; we never give their values in the data","They are switched off during training","They are stored in a hidden file","They only work on images"], a:0,
+       e:"We give only x and y. The middle features (like “family size”) are learned by the network itself."},
+      {q:"In a “densely connected” layer, …",
+       o:["every input is connected to every unit of the next layer","each input connects to only one unit","units are connected in a circle","there are no weights"], a:0,
+       e:"Dense = every input links to every hidden unit."},
+      {q:"Which type of network is best suited to photo tagging (images)?",
+       o:["Convolutional Neural Network (CNN)","Recurrent Neural Network (RNN)","Standard NN only","No neural network can do it"], a:0,
+       e:"CNNs slide small filters over an image to find edges and shapes."},
+      {q:"Which type of network is best suited to speech recognition or machine translation (sequences)?",
+       o:["Recurrent Neural Network (RNN)","Convolutional Neural Network (CNN)","A single neuron","Linear regression"], a:0,
+       e:"RNNs handle data that comes in time order and remember what came before."},
+      {q:"In Andrew Ng's table, which application needs a custom / hybrid network?",
+       o:["Autonomous driving (image + radar → position of other cars)","Real estate (home features → price)","Online advertising (ad → click)","Photo tagging (image → object)"], a:0,
+       e:"Self-driving mixes image and radar data, so it combines CNN, RNN and standard parts."},
+      {q:"Which of these is STRUCTURED data?",
+       o:["A table of house size, bedrooms and price","An audio clip","A photo of a cat","A paragraph of text"], a:0,
+       e:"Structured data sits in rows and columns with clear meanings."},
+      {q:"Which of these is UNSTRUCTURED data?",
+       o:["An audio recording","A table of user age and ad clicks","A spreadsheet of marks","A database of prices"], a:0,
+       e:"Audio, images and text have no column names — they are unstructured."},
+      {q:"In the “Scale drives deep learning progress” graph, which gives the highest performance when the amount of labelled data is very large?",
+       o:["A large neural network","Traditional algorithms like SVM","A small neural network","All of them give the same result"], a:0,
+       e:"Traditional methods go flat; the large neural network keeps improving with more data."},
+      {q:"Why did changing from sigmoid to ReLU make training faster?",
+       o:["Sigmoid's slope (gradient) is almost 0 for large |z|, so learning crawls; ReLU's slope is 1 for z > 0","ReLU uses less memory to store images","Sigmoid only works with small data","ReLU removes the need for data"], a:0,
+       e:"Learning steps depend on the slope. At z = 5, the sigmoid slope ≈ 0.0066, but the ReLU slope = 1."}
+    ]
+  },
+  "2": {
+    title: "Quiz 2: Binary Classification & Logistic Regression",
+    desc: "Image → feature vector, notation (x, y, m, X, Y), ŷ = σ(wᵀx + b), sigmoid, loss and cost.",
+    take: "Logistic regression = one neuron with a sigmoid: ŷ = σ(wᵀx + b). Training means finding the w and b that give the lowest cost J.",
+    qs: [
+      {q:"In binary classification (cat vs non-cat), the output y can be …",
+       o:["only 1 or 0","any number from 0 to 255","any real number","1, 2 or 3"], a:0,
+       e:"Binary = two classes: 1 (cat) and 0 (not cat)."},
+      {q:"A 64 × 64 colour (RGB) image is unrolled into a feature vector x. What is nₓ?",
+       o:["12288","4096","192","64"], a:0,
+       e:"nₓ = 64 × 64 × 3 = 12288."},
+      {q:"For a 32 × 32 colour (RGB) image, nₓ = ?",
+       o:["3072","1024","96","32"], a:0,
+       e:"32 × 32 × 3 = 3072."},
+      {q:"Each pixel value in an 8-bit colour image lies between …",
+       o:["0 and 255","0 and 1 only","−1 and 1","0 and 100"], a:0,
+       e:"8 bits give 256 values: 0 (dark) to 255 (bright). We often divide by 255 to scale to 0–1."},
+      {q:"In Andrew Ng's notation, what does x⁽ⁱ⁾ mean?",
+       o:["The i-th training example","x raised to the power i","The i-th feature of x","x multiplied by i"], a:0,
+       e:"The round brackets mean “example number i”, not a power."},
+      {q:"With m training examples stacked as columns, what is X.shape?",
+       o:["(nₓ, m)","(m, nₓ)","(1, m)","(nₓ, 1)"], a:0,
+       e:"Each column is one example: nₓ rows and m columns."},
+      {q:"What is Y.shape?",
+       o:["(1, m)","(m, 1)","(nₓ, m)","(m, m)"], a:0,
+       e:"Y = [y⁽¹⁾ y⁽²⁾ … y⁽ᵐ⁾] is one row of m labels."},
+      {q:"In logistic regression, ŷ stands for …",
+       o:["P(y = 1 | x), the chance that the image is a cat","The true label of the image","The number of pixels","The bias term"], a:0,
+       e:"ŷ = probability that y = 1 given the input x, so 0 ≤ ŷ ≤ 1."},
+      {q:"Why do we apply the sigmoid to wᵀx + b?",
+       o:["To squeeze any number into the range 0 to 1","To make the number bigger","To remove the bias b","To sort the pixels"], a:0,
+       e:"wᵀx + b can be −50 or 300; a probability must lie between 0 and 1."},
+      {q:"What is σ(0)?",
+       o:["0.5","0","1","Undefined"], a:0,
+       e:"σ(0) = 1 / (1 + e⁰) = 1 / (1 + 1) = 0.5."},
+      {q:"When z is a very large positive number, σ(z) is close to …",
+       o:["1","0","0.5","−1"], a:0,
+       e:"e⁻ᶻ ≈ 0, so σ(z) ≈ 1 / (1 + 0) = 1."},
+      {q:"x = (2, 3), w = (0.5, −0.2), b = 0.1. What is z = wᵀx + b?",
+       o:["0.5","1.1","−0.5","0.7"], a:0,
+       e:"z = 0.5×2 + (−0.2)×3 + 0.1 = 1 − 0.6 + 0.1 = 0.5."},
+      {q:"In the loss ℒ(ŷ, y) = −[y log ŷ + (1 − y) log(1 − ŷ)], what is left when y = 1?",
+       o:["−log ŷ","−log(1 − ŷ)","(ŷ − y)²","0"], a:0,
+       e:"(1 − y) = 0, so the second part disappears and ℒ = −log ŷ."},
+      {q:"y = 1 and ŷ = 0.5. What is the loss (natural log)?",
+       o:["0.693","0.5","0","2.303"], a:0,
+       e:"ℒ = −ln 0.5 = 0.693."},
+      {q:"Why is the squared error ½(ŷ − y)² NOT used as the loss for logistic regression?",
+       o:["With sigmoid it is non-convex (many valleys), so learning can get stuck","It is too fast to compute","It only works for images","It always gives zero"], a:0,
+       e:"The log loss gives a single bowl shape (convex), which is easy to minimise."},
+      {q:"Three photos have losses 0.105, 0.223 and 0.511. What is the cost J?",
+       o:["0.280","0.839","0.511","0.105"], a:0,
+       e:"J = (0.105 + 0.223 + 0.511) / 3 = 0.839 / 3 = 0.280. Cost = average loss."}
+    ]
+  }
+};
+
+/* ======================= APP LOGIC ======================= */
+const $ = id => document.getElementById(id);
+let chosen = null, order = [], answers = [], cur = 0, tLeft = 0, tick = null, startTime = null, lastResult = null;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function show(id){ ["start","quiz","result"].forEach(s=>$(s).classList.toggle("hidden", s!==id)); window.scrollTo(0,0); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function buildCards(){
+  $("limitTxt").textContent = TIME_LIMIT_MIN;
+  $("cards").innerHTML = Object.entries(QUIZZES).map(([k,v]) =>
+    `<div class="card" data-k="${k}"><h3>${esc(v.title)}</h3><p>${esc(v.desc)}</p><p style="margin-top:6px"><b>${v.qs.length} questions</b></p></div>`).join("");
+  document.querySelectorAll(".card").forEach(c => c.onclick = () => pick(c.dataset.k));
+  const p = new URLSearchParams(location.search).get("quiz");
+  if (p && QUIZZES[p]) pick(p);
+}
+function pick(k){ chosen = k; document.querySelectorAll(".card").forEach(c => c.classList.toggle("sel", c.dataset.k===k)); $("startMsg").textContent=""; }
+
+function startQuiz(){
+  const name = $("name").value.trim(), roll = $("roll").value.trim();
+  if (!name || !roll){ $("startMsg").textContent = "Please enter your name and roll number."; return; }
+  if (!chosen){ $("startMsg").textContent = "Please choose a quiz."; return; }
+  const Q = QUIZZES[chosen];
+  order = shuffle(Q.qs.map((q,i)=>({qi:i, perm: shuffle(q.o.map((_,j)=>j))})));
+  answers = new Array(order.length).fill(null); cur = 0;
+  $("quizTitle").textContent = Q.title;
+  tLeft = TIME_LIMIT_MIN*60; startTime = new Date();
+  clearInterval(tick); tick = setInterval(()=>{ tLeft--; drawTimer(); if(tLeft<=0){ clearInterval(tick); submit(true);} },1000);
+  drawTimer(); show("quiz"); drawQ();
+}
+function drawTimer(){ const m=Math.floor(Math.max(tLeft,0)/60), s=Math.max(tLeft,0)%60; $("timer").textContent=`${m}:${String(s).padStart(2,"0")}`; $("timer").style.color = tLeft<=60 ? "var(--red)" : "var(--navy)"; }
+
+function drawQ(){
+  const Q = QUIZZES[chosen], it = order[cur], q = Q.qs[it.qi];
+  $("qtag").textContent = `Question ${cur+1} of ${order.length}`;
+  $("qtext").innerHTML = `<span class="qnum">Q${cur+1}.</span> ${esc(q.q)}`;
+  $("opts").innerHTML = it.perm.map((oj,pos)=>
+    `<div class="opt ${answers[cur]===oj?"sel":""}" data-oj="${oj}"><span class="k">${"ABCD"[pos]}.</span><span>${esc(q.o[oj])}</span></div>`).join("");
+  document.querySelectorAll(".opt").forEach(o => o.onclick = () => { answers[cur] = +o.dataset.oj; drawQ(); });
+  const done = answers.filter(a=>a!==null).length;
+  $("bar").style.width = (done/order.length*100)+"%";
+  $("answered").textContent = `Answered ${done} of ${order.length}`;
+  $("prevBtn").disabled = cur===0; $("prevBtn").style.visibility = cur===0?"hidden":"visible";
+  const last = cur===order.length-1;
+  $("nextBtn").classList.toggle("hidden", last); $("submitBtn").classList.toggle("hidden", !last);
+  $("dots").innerHTML = order.map((_,i)=>`<div class="dot ${answers[i]!==null?"done":""} ${i===cur?"cur":""}" data-i="${i}">${i+1}</div>`).join("");
+  document.querySelectorAll(".dot").forEach(d => d.onclick = () => { cur = +d.dataset.i; drawQ(); });
+}
+
+function submit(timeUp){
+  const left = answers.filter(a=>a===null).length;
+  if (!timeUp && left>0 && !confirmBox(left)) return;
+  clearInterval(tick);
+  const Q = QUIZZES[chosen]; let score = 0;
+  const rows = order.map((it,i)=>{
+    const q = Q.qs[it.qi], given = answers[i], ok = given===q.a; if(ok) score++;
+    return {n:i+1, q:q.q, given: given===null ? "Not answered" : q.o[given], correct:q.o[q.a], ok, e:q.e};
+  });
+  const pct = Math.round(score/order.length*100);
+  const g = pct>=90?["Excellent","#1E7B4F"]:pct>=75?["Very Good","#1F5FBF"]:pct>=60?["Good","#0B2A6B"]:pct>=40?["Needs Practice","#E9A23B"]:["Revise the Slides","#C0262D"];
+  const used = Math.round((new Date()-startTime)/1000);
+  lastResult = {name:$("name").value.trim(), roll:$("roll").value.trim(), quiz:Q.title, score, total:order.length, pct,
+                time:`${Math.floor(used/60)} min ${used%60} s`, date:new Date().toLocaleString(), rows};
+  $("who").textContent = `${lastResult.name}  (${lastResult.roll})`;
+  $("when").textContent = `${Q.title} • ${lastResult.date} • Time used: ${lastResult.time}${timeUp?" • Auto-submitted (time up)":""}`;
+  $("bigScore").innerHTML = `${score} <span>/ ${order.length}</span>`;
+  $("pct").textContent = `${pct}%`;
+  $("grade").textContent = g[0]; $("grade").style.background = g[1];
+  $("review").innerHTML = rows.map(r=>`<div class="rev ${r.ok?"ok":"bad"}"><div class="q">Q${r.n}. ${esc(r.q)}</div>
+     <div class="a">Your answer: <b>${esc(r.given)}</b> ${r.ok?"✔":"✘"}</div>
+     ${r.ok?"":`<div class="a">Correct answer: <b>${esc(r.correct)}</b></div>`}
+     <div class="e"><i>Why:</i> ${esc(r.e)}</div></div>`).join("");
+  $("takeTxt").textContent = Q.take;
+  sendToSheet(lastResult);
+  show("result");
+}
+function confirmBox(left){ return window.confirm(`You have ${left} unanswered question(s). Submit anyway?`); }
+
+function sendToSheet(r){
+  if (!SHEET_URL){ $("sendMsg").textContent = ""; return; }
+  $("sendMsg").textContent = "Sending your score to the teacher…";
+  fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"},
+    body: JSON.stringify({name:r.name, roll:r.roll, quiz:r.quiz, score:r.score, total:r.total, percent:r.pct, time:r.time})})
+    .then(()=>{$("sendMsg").textContent = "Score sent to the teacher ✔";})
+    .catch(()=>{$("sendMsg").textContent = "Could not send the score. Please download your result and show it to the teacher.";});
+}
+
+function download(){
+  const r = lastResult; if(!r) return;
+  let t = `24CSC604 Deep Learning - Quiz Result\nSahrdaya College of Engineering & Technology\n\n`+
+          `Name   : ${r.name}\nRoll No: ${r.roll}\nQuiz   : ${r.quiz}\nDate   : ${r.date}\nTime   : ${r.time}\n`+
+          `Score  : ${r.score} / ${r.total} (${r.pct}%)\n\n`;
+  r.rows.forEach(x=>{ t += `Q${x.n}. ${x.q}\n   Your answer : ${x.given} ${x.ok?"[Correct]":"[Wrong]"}\n`+(x.ok?"":`   Correct     : ${x.correct}\n`)+"\n"; });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([t],{type:"text/plain"}));
+  a.download = `Result_${r.roll.replace(/\W+/g,"_")}_Quiz${chosen}.txt`; a.click();
+}
+
+$("startBtn").onclick = startQuiz;
+$("nextBtn").onclick = () => { if(cur<order.length-1){cur++; drawQ();} };
+$("prevBtn").onclick = () => { if(cur>0){cur--; drawQ();} };
+$("submitBtn").onclick = () => submit(false);
+$("dlBtn").onclick = download;
+$("againBtn").onclick = startQuiz;
+$("homeBtn").onclick = () => show("start");
+buildCards();
+</script>
+</body>
+</html>
