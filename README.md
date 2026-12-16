@@ -1,5 +1,5 @@
 Deep Learning Quiz: 24CSC604, Sahrdaya CET
-An online MCQ quiz with automatic marking. It has four quizzes: one for each presentation, plus one for the Python lab:
+An online MCQ quiz with automatic marking. It has seven quizzes: one for each presentation, one for the Python lab, and three for the Module I lecture slides (one per part):
 Quiz
 Presentation
 Questions
@@ -15,6 +15,15 @@ Gradient Descent, Derivatives & Computation Graph
 Quiz 4
 Python Lab: Binary Classification & Logistic Regression (code)
 16
+Quiz 5
+Module I Part 1: Perceptrons & MLPs
+15
+Quiz 6
+Module I Part 2: Activation, Risk & Loss
+15
+Quiz 7
+Module I Part 3: Backpropagation & Training Issues
+15
 Each student enters a name and roll number, then answers the questions. Questions and options come in a random order, and a 15-minute timer runs. When the student submits, they see their score, a grade and every correct answer with a short reason. They can also download the result as a text file.
 1. Put it on GitHub Pages (one time, about 5 minutes)
 Sign in to https://github.com/AnilAntony-coder.
@@ -33,6 +42,12 @@ After Presentation 3 (Gradient Descent)
 https://anilantony-coder.github.io/dl-quiz/?quiz=3
 After the Python Lab (Binary Classification & LR code)
 https://anilantony-coder.github.io/dl-quiz/?quiz=4
+After Module I Part 1 (Perceptrons & MLPs)
+https://anilantony-coder.github.io/dl-quiz/?quiz=5
+After Module I Part 2 (Activation, Risk & Loss)
+https://anilantony-coder.github.io/dl-quiz/?quiz=6
+After Module I Part 3 (Backpropagation & Training Issues)
+https://anilantony-coder.github.io/dl-quiz/?quiz=7
 All quizzes (student chooses)
 https://anilantony-coder.github.io/dl-quiz/
 The ?quiz=1 or ?quiz=2 at the end opens that quiz directly.
